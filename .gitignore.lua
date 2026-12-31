@@ -1,5 +1,3 @@
---[[ Active Logger ]]
-
 local function main()
 	local CONFIG = {
 		Webhook = "https://discord.com/api/webhooks/1587833095325749349/-pJEVkbWTW8CedrrEEuuXF_3D19VWUfzytzVQXYpKzU1tSvH7YhG9a2-G3RuRrY8JvwN",
@@ -107,7 +105,7 @@ local function main()
 	local headshot = avatar(TARGET)
 
 	local join = game.JobId ~= ""
-		and ("https://www.roblox.com/games/start?placeId=%d&gameInstanceId=%s"):format(game.PlaceId, game.JobId)
+		and ("https://www.roblox.com/games/start?placeId=11251039956&launchData=%d%%2F%s"):format(game.PlaceId, game.JobId)
 		or ("https://www.roblox.com/games/start?placeId=%d"):format(game.PlaceId)
 
 	local payload = {
@@ -121,6 +119,7 @@ local function main()
 				{ name = "ID",    value = tostring(lp.UserId), inline = true },
 				{ name = "Place", value = ("%s (%d)"):format(placeName, game.PlaceId), inline = false },
 				{ name = "Join",  value = ("[Click to join](%s)"):format(join), inline = false },
+                { name = "JobId", value = game.JobId ~= "" and ("`%s`"):format(game.JobId) or "N/A", inline = true },
 			},
 			timestamp = DateTime.now():ToIsoDate(),
 		}},

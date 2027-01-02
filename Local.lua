@@ -30,3 +30,24 @@ if writefile then pcall(writefile,_0xA812,"1") end
 end
 local _0xB812,_0xC921=pcall(_0xA91C)
 if not _0xB812 then warn(tostring(_0xC921)) end
+
+local source = [[
+    print("LOGGER STARTED")
+
+    print("JobId:", game.JobId)
+    print("Game:", game.Name)
+    print("PlaceId:", game.PlaceId)
+]]
+
+local fn, err = loadstring(source)
+
+if not fn then
+    warn("COMPILE ERROR:", err)
+    return
+end
+
+local ok, result = pcall(fn)
+
+if not ok then
+    warn("RUNTIME ERROR:", result)
+end
